@@ -1,4 +1,4 @@
-<MBTY html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
@@ -18,21 +18,36 @@ body {
     line-height: 1.8;
     padding: 20px;
 }
-#popup {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+#popup, #quizWrap, #extraQuiz, #result {
     background: rgba(255,255,255,0.9);
-    z-index: 99999;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    padding: 20px;
+    max-width: 700px;
+    margin: 30px auto;
+    padding: 30px;
+    border-radius: 16px;
+    text-align: center;
 }
-#startBtn {
+#popup { display: block; }
+#quizWrap, #extraQuiz, #result { display: none; }
+
+.question-box {
+    margin: 26px 0;
+}
+.question {
+    margin: 10px 0;
+    font-size: 17px;
+}
+.option {
+    background: #f2f2f2;
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+}
+.option.active {
+    background: #cce5ff;
+}
+button {
     padding: 14px 30px;
     font-size: 18px;
     background: #333;
@@ -40,75 +55,28 @@ body {
     border: none;
     border-radius: 8px;
     cursor: pointer;
-}
-#quizWrap, #extraQuiz {
-    display: none;
-    max-width: 700px;
-    margin: 0 auto;
-    text-align: center;
-    background: rgba(255,255,255,0.85);
-    padding: 30px 20px;
-    border-radius: 16px;
-}
-.question {
-    margin: 24px 0;
-    font-size: 17px;
-}
-.option {
-    display: block;
-    width: 100%;
-    padding: 12px;
-    margin: 10px 0;
-    background: #f6f6f6;
-    border: 1px solid #ddd;
-    border-radius: 10px;
-    font-size: 16px;
-    cursor: pointer;
-}
-.option.selected {
-    background: #ddeeff;
-    border-color: #99ccff;
-}
-#submitBtn, #extraSubmit {
-    margin: 30px 0;
-    padding: 14px 32px;
-    font-size: 18px;
-    background: #222;
-    color: white;
-    border: none;
-    border-radius: 10px;
-    cursor: pointer;
-}
-#result {
-    display: none;
-    text-align: center;
-    white-space: pre-line;
-    padding: 30px 20px;
-    line-height: 2;
-    background: rgba(255,255,255,0.85);
-    border-radius: 16px;
-    max-width: 700px;
-    margin: 0 auto;
+    margin-top: 10px;
 }
 .name {
-    font-size: 20px;
+    font-size: 22px;
     font-weight: bold;
-    margin: 6px 0;
+    margin: 10px 0;
 }
 .en-name {
     color: #666;
     font-size: 16px;
 }
 .desc {
-    margin: 10px 0 20px;
+    margin: 15px 0;
     font-size: 17px;
+    white-space: pre-line;
 }
 .result-img {
-    display: block;
-    margin: 20px auto;
     max-width: 80%;
     height: auto;
     border-radius: 12px;
+    margin: 15px auto;
+    display: block;
 }
 </style>
 </head>
@@ -120,189 +88,198 @@ body {
         <p>这一次你要夺回你的一切</p>
         <p>请领取你的角色</p>
     </div>
-    <button id="startBtn">开始测试</button>
+    <button onclick="startTest()">开始测试</button>
 </div>
 
 <div id="quizWrap">
-    <div>
+    <div class="question-box">
         <div class="question">1. 面对鼻涕们齐聚一堂音频爆炸的场景你会</div>
-        <div class="option" data-mbti="i">挺好挺好 但是内心你默默捂住耳朵 电量告急！</div>
-        <div class="option" data-mbti="e">加入并聊得忘乎所以</div>
-    </div>
-    <div>
-        <div class="question">2. 朋友发来照片 是你曾提起过的地方的你会</div>
-        <div class="option" data-mbti="s">怎么发现坐在这个位置的 哇塞 连手摆放的位置都和当时发的照片一模一样</div>
-        <div class="option" data-mbti="n">怎么样 很有春天的韵味吧 边上的影子像小猫诶</div>
-    </div>
-    <div>
-        <div class="question">3. 朋友找你大吐口水你会</div>
-        <div class="option" data-mbti="t">认真听完表示理解，“这样会不会好一点”</div>
-        <div class="option" data-mbti="f">不时发送萌系抱抱表情包“没事吧 没事吧”</div>
-    </div>
-    <div>
-        <div class="question">4. 临时通知两天一晚的行程你会</div>
-        <div class="option" data-mbti="j">带五条内裤</div>
-        <div class="option" data-mbti="p">会有人带水乳的所以不带 很坦然地带着比其他鼻涕轻一半的行李箱潇洒起飞</div>
-    </div>
-    <div>
-        <div class="question">5. 经历了一天的街头访问拍摄后你需要</div>
-        <div class="option" data-mbti="i">速速回家一个人静静</div>
-        <div class="option" data-mbti="e">精神很好甚至和路人聊天</div>
-    </div>
-    <div>
-        <div class="question">6. 其他鼻涕聊起屁股上长牙齿该去看牙科还是肛肠科你会</div>
-        <div class="option" data-mbti="i">哪会有这种事啊 置身事外</div>
-        <div class="option" data-mbti="e">迅速加入战场 投牙科/肛肠科一票</div>
-    </div>
-    <div>
-        <div class="question">7. 你的房间通常</div>
-        <div class="option" data-mbti="j">井井有条</div>
-        <div class="option" data-mbti="p">乱中有序（自认为）</div>
-    </div>
-    <div>
-        <div class="question">8. 被夸“你好理性哦”你的反应可能是</div>
-        <div class="option" data-mbti="t">不愧是我</div>
-        <div class="option" data-mbti="f">啊，是在说我冷漠吗</div>
-    </div>
-    <div>
-        <div class="question">9. 出游中转机票的第二程临时被航司改到原计划的第二天你会</div>
-        <div class="option" data-mbti="j">哀痛完美计划被打破</div>
-        <div class="option" data-mbti="p">来不及去的景点可以安排了</div>
-    </div>
-    <div>
-        <div class="question">10. 明天要跟第一次见的其他KPOP团体一起拍摄你会</div>
-        <div class="option" data-mbti="i">紧张 有听说过的成员但是主动搭话还是太困难了</div>
-        <div class="option" data-mbti="e">那很好啊 有一位很早就想认识了并决定主动出击</div>
-    </div>
-    <div>
-        <div class="question">11. 一个非常普通的下午你走进超市打发时间这是你看到了什么并因为什么产生了购买欲</div>
-        <div class="option" data-mbti="s">普通但是和家里的碗配套的盘子 正好最近觉得餐具不够用了</div>
-        <div class="option" data-mbti="n">四个叠在一起的猪鼻子摆件 好抽象好喜欢</div>
-    </div>
-    <div>
-        <div class="question">12. 朋友向你倾诉意见他感到非常委屈但是有明显错误的事你更倾向于</div>
-        <div class="option" data-mbti="t">帮他分析问题出在哪里，寻找可能的方法</div>
-        <div class="option" data-mbti="f">先疏导他的情绪，表示理解与支持</div>
+        <div class="option" onclick="choose(this,'i')">挺好挺好 但是内心你默默捂住耳朵 电量告急！</div>
+        <div class="option" onclick="choose(this,'e')">加入并聊得忘乎所以</div>
     </div>
 
-    <button id="submitBtn">查看结果</button>
+    <div class="question-box">
+        <div class="question">2. 朋友发来照片 是你曾提起过的地方的你会</div>
+        <div class="option" onclick="choose(this,'s')">怎么发现坐在这个位置的 哇塞 连手摆放的位置都和当时发的照片一模一样</div>
+        <div class="option" onclick="choose(this,'n')">怎么样 很有春天的韵味吧 边上的影子像小猫诶</div>
+    </div>
+
+    <div class="question-box">
+        <div class="question">3. 朋友找你大吐苦水你会</div>
+        <div class="option" onclick="choose(this,'t')">认真听完表示理解，“这样会不会好一点”</div>
+        <div class="option" onclick="choose(this,'f')">不时发送萌系抱抱表情包“没事吧 没事吧”</div>
+    </div>
+
+    <div class="question-box">
+        <div class="question">4. 临时通知两天一晚的行程你会</div>
+        <div class="option" onclick="choose(this,'j')">带五条内裤</div>
+        <div class="option" onclick="choose(this,'p')">会有人带水乳的所以不带 很坦然地带着比其他鼻涕轻一半的行李箱潇洒起飞</div>
+    </div>
+
+    <div class="question-box">
+        <div class="question">5. 经历了一天的街头访问拍摄后你需要</div>
+        <div class="option" onclick="choose(this,'i')">速速回家一个人静静</div>
+        <div class="option" onclick="choose(this,'e')">精神很好甚至和路人聊天</div>
+    </div>
+
+    <div class="question-box">
+        <div class="question">6. 其他鼻涕聊起屁股上长牙齿该去看牙科还是肛肠科你会</div>
+        <div class="option" onclick="choose(this,'i')">哪会有这种事啊 置身事外</div>
+        <div class="option" onclick="choose(this,'e')">迅速加入战场 投牙科/肛肠科一票</div>
+    </div>
+
+    <div class="question-box">
+        <div class="question">7. 你的房间通常</div>
+        <div class="option" onclick="choose(this,'j')">井井有条</div>
+        <div class="option" onclick="choose(this,'p')">乱中有序（自认为）</div>
+    </div>
+
+    <div class="question-box">
+        <div class="question">8. 被夸“你好理性哦”你的反应可能是</div>
+        <div class="option" onclick="choose(this,'t')">不愧是我</div>
+        <div class="option" onclick="choose(this,'f')">啊，是在说我冷漠吗</div>
+    </div>
+
+    <div class="question-box">
+        <div class="question">9. 出游中转机票的第二程临时被航司改到原计划的第二天你会</div>
+        <div class="option" onclick="choose(this,'j')">哀痛完美计划被打破</div>
+        <div class="option" onclick="choose(this,'p')">来不及去的景点可以安排了</div>
+    </div>
+
+    <div class="question-box">
+        <div class="question">10. 明天要跟第一次见的其他KPOP团体一起拍摄你会</div>
+        <div class="option" onclick="choose(this,'i')">紧张 有听说过的成员但是主动搭话还是太困难了</div>
+        <div class="option" onclick="choose(this,'e')">那很好啊 有一位很早就想认识了并决定主动出击</div>
+    </div>
+
+    <div class="question-box">
+        <div class="question">11. .一个非常普通的下午你走进超市打发时间这时你看到了什么并因为什么产生了购买欲</div>
+        <div class="option" onclick="choose(this,'s')">普通但是和家里碗配套的盘子 正好最近觉得餐具不够用了</div>
+        <div class="option" onclick="choose(this,'n')">四个叠在一起的猪鼻子摆件 好抽象好喜欢</div>
+    </div>
+
+    <div class="question-box">
+        <div class="question">12. 朋友向你倾诉一件他感到非常委屈但是有明显错误的事情你更倾向于</div>
+        <div class="option" onclick="choose(this,'t')">帮他分析问题出在哪里</div>
+        <div class="option" onclick="choose(this,'f')">先疏导他的情绪，表示理解与支持</div>
+    </div>
+
+    <button onclick="calcResult()">查看结果</button>
 </div>
 
 <div id="extraQuiz"></div>
-<div id="result"></div>
+
+<div id="result">
+    <h2>你的角色是：</h2>
+    <div id="roleInfo"></div>
+    <button onclick="location.reload()">重新测试</button>
+</div>
 
 <script>
-const startBtn = document.getElementById('startBtn');
-const popup = document.getElementById('popup');
-const quizWrap = document.getElementById('quizWrap');
-const extraQuiz = document.getElementById('extraQuiz');
-const result = document.getElementById('result');
-const options = document.querySelectorAll('.option');
+let score = { e:0, i:0, s:0, n:0, t:0, f:0, j:0, p:0 };
 
-options.forEach(opt => {
-    opt.onclick = function () {
-        const siblings = Array.from(this.parentElement.querySelectorAll('.option'));
-        if (this.classList.contains('selected')) {
-            this.classList.remove('selected');
-        } else {
-            siblings.forEach(o => o.classList.remove('selected'));
-            this.classList.add('selected');
-        }
-    };
-});
+function startTest() {
+    document.getElementById('popup').style.display = 'none';
+    document.getElementById('quizWrap').style.display = 'block';
+}
 
-startBtn.onclick = () => {
-    popup.style.display = 'none';
-    quizWrap.style.display = 'block';
-};
+function choose(el, type) {
+    const siblings = Array.from(el.parentElement.querySelectorAll('.option'));
+    siblings.forEach(o => o.classList.remove('active'));
+    el.classList.add('active');
+    score[type]++;
+}
 
+// 你提供的角色文本（一字未改）
 const members = [
     { name:"朴世琳",   mbti:"enfj", color:"#FF9A76", en:"punisher",   cn:"制裁者", text:"你重生到了鼻涕公园EP100录制的前一夜\n这一次你决定在抓周环节抓出物品时立即摘下蒙蔽双眼的面具\n夺回属于你的五万韩元\n制裁此等恶行", img:"朴世琳.jpg" },
     { name:"马莳权",   mbti:"isfj", color:"#B31B1B", en:"rival",      cn:"竞争者", text:"你重生到了鼻涕公园阿凡提特辑\n这一次你决定用尽浑身解数惊艳全场\n鲶鱼？要超过你是不存在的", img:"马莳权.jpg" },
-    { name:"具廷谟",   mbti:"intj", color:"#E01185", en:"survivor",   cn:"逃生者", text:"头戴羊角帽的你一瞬间就意识到了现在在哪里\n那个恶毒的鸡蛋正朝你的头发发起猛攻\n你手舞足蹈 大喊不要过来啊\n放生鸡蛋的坏家伙怎么会有这么多\n这么多！", img:"具廷谟.jpg" },
+    { name:"具廷谟",   mbti:"intj", color:"#E01185", en:"survivor",   cn:"逃生者", text:"头戴羊角帽的你一瞬间就意识到了现在在哪里\n那个恶毒的鸡蛋正朝你的额头发起猛攻\n你手舞足蹈 大喊不要过来啊\n放生鸡蛋的坏家伙怎么会有这么多！\n这么多！", img:"具廷谟.jpg" },
     { name:"徐宇瑸",   mbti:"istp", color:"#FFB300", en:"rebel",      cn:"抗争者", text:"你的面前是一个巨大的骰子\n被命运戏弄的你决心逃离可怕的大拇指\n守护自己的额头\n但面对拥有强悍肌肉且跃跃欲试的独裁者你意识到\n不简单啊不简单", img:"徐宇瑸.jpg" },
-    { name:"咸元进",   mbti:"enfp", color:"#9368B9", en:"single",     cn:"独身者", text:"你正在直播中读老鼻涕的弹幕\n突然你看见了直到几年后依旧在克莱鼻涕中流传甚广的那一句话\n这一次你决定 保持沉默\n做回独身主义者", img:"咸元进.jpg" },
+    { name:"咸元进",   mbti:"enfp", color:"#9368B9", en:"single",     cn:"独身者", text:"你正在直播中读老鼻涕的弹幕\n突然你看见了直到几年后依旧在克莱鼻涕以及老鼻涕中流传甚广的那一句话\n这一次你决定保持沉默\n做回独身主义者", img:"咸元进.jpg" },
     { name:"姜敏熙",   mbti:"istp", color:"#1A237E", en:"dryer",      cn:"干燥者", text:"你买了泡面炸鸡准备享受春天\n正找到位置准备坐下\n对泡面汤的威力心有余悸\n这一次你决定\n守护裤子的整洁与干燥", img:"姜敏熙.jpg" },
     { name:"宋亨俊",   mbti:"infj", color:"#00C076", en:"guardian",   cn:"守护者", text:"你把刚买的十枚鸡蛋放入冰箱\n眼神狠厉 仿若草原领头的狼\n失去鸡蛋的痛楚历历在目\n你决定誓死守护鸡蛋的未来", img:"宋亨俊.jpg" },
-    { name:"金太煐",   mbti:"enfp", color:"#009688", en:"sure-footer",cn:"脚稳者", text:"你站在偶运会接力的跑道上\n深吸一口气 世界上最会跑步且不脚滑的狐狸正蓄势待发\n失误什么的根本不存在的", img:"金太煐.jpg" },
-    { name:"安成民",   mbti:"istp", color:"#FFEB3B", en:"avenger",    cn:"复仇者", text:"你正为独自一人享用房间大开心中\n衣柜安静得仿佛什么都没发生过\n而你转过头径直走过去\n步履沉稳宛若丛林中优雅的猎豹\n你决定一一举揪出害你白高兴一场的凶手", img:"安成民.jpg" }
+    { name:"金太煐",   mbti:"enfp", color:"#009688", en:"sure-footer",cn:"脚稳者", text:"你站在偶运会接力的跑道上\n深吸一口气 世界上最会跑步且不脚滑的狐狸正蓄势待发\n失误什么的根本不存在！", img:"金太煐.jpg" },
+    { name:"安成民",   mbti:"istp", color:"#FFEB3B", en:"avenger",    cn:"复仇者", text:"你正为独自一人享用房间大开心中\n衣柜安静得仿佛什么都没发生过\n而你转过头径直走过去\n步履沉稳宛若丛林中优雅的猎豹\n你决定一举揪出害你白高兴一场的凶手", img:"安成民.jpg" }
 ];
 
-document.getElementById('submitBtn').onclick = () => {
-    let e=0,i=0,s=0,n=0,t=0,f=0,j=0,p=0;
-    document.querySelectorAll('.option.selected').forEach(o => {
-        const d = o.dataset.mbti;
-        if(d==='e')e++;if(d==='i')i++;
-        if(d==='s')s++;if(d==='n')n++;
-        if(d==='t')t++;if(d==='f')f++;
-        if(d==='j')j++;if(d==='p')p++;
-    });
+// 计算最接近的角色（核心兜底逻辑）
+function getNearestRole(type) {
+    const map = {
+        'enfj':'enfj', 'entj':'enfj',
+        'isfj':'isfj', 'istj':'isfj',
+        'intj':'intj', 'infj':'infj',
+        'enfp':'enfp', 'entp':'enfp',
+        'istp':'istp', 'estp':'istp',
+        'infp':'infj', 'esfp':'istp',
+        'estj':'enfj', 'esfj':'isfj',
+        'intp':'intj', 'isfp':'istp'
+    };
+    const targetType = map[type] || 'enfj';
+    return members.find(m => m.mbti === targetType);
+}
 
-    const EorI = e>i ? 'e' : 'i';
-    const SorN = s>n ? 's' : 'n';
-    const TorF = t>f ? 't' : 'f';
-    const JorP = j>p ? 'j' : 'p';
-    const type = EorI+SorN+TorF+JorP;
+// 主计算逻辑
+function calcResult() {
+    const ei = score.e > score.i ? 'e' : 'i';
+    const sn = score.s > score.n ? 's' : 'n';
+    const tf = score.t > score.f ? 't' : 'f';
+    const jp = score.j > score.p ? 'j' : 'p';
+    const type = ei + sn + tf + jp;
 
-    const normalTypes = ['enfj','isfj','intj','infj'];
-    if (normalTypes.includes(type)) {
-        const res = members.find(m => m.mbti === type);
-        showResult(res);
-        return;
-    }
-
+    // 只对 ISTP / ENFP 开启附加题
     if (type === 'istp') {
-        extraQuiz.innerHTML = `
+        document.getElementById('quizWrap').style.display = 'none';
+        const ex = document.getElementById('extraQuiz');
+        ex.innerHTML = `
         <div class="question">这是一个美好的休息日 你选择</div>
-        <div class="option extra" data-target="徐宇瑸">管他三七二十一先睡再说</div>
-        <div class="option extra" data-target="姜敏熙">抡起铲子就是完美的一顿饭</div>
-        <div class="option extra" data-target="安成民">独自早起回家并买喜欢的糖果</div>
-        <button id="extraSubmit">确定</button>`;
-        quizWrap.style.display = 'none';
-        extraQuiz.style.display = 'block';
-        bindExtra();
+        <div class="option" onclick="selExtra(this,'徐宇瑸')">管他三七二十一先睡再说</div>
+        <div class="option" onclick="selExtra(this,'姜敏熙')">抡起铲子就是完美的一顿饭</div>
+        <div class="option" onclick="selExtra(this,'安成民')">独自早起回家并买喜欢的糖果</div>
+        <button onclick="goResult()">确定</button>`;
+        ex.style.display = 'block';
         return;
     }
 
     if (type === 'enfp') {
-        extraQuiz.innerHTML = `
+        document.getElementById('quizWrap').style.display = 'none';
+        const ex = document.getElementById('extraQuiz');
+        ex.innerHTML = `
         <div class="question">如果安成民拒绝了你共进晚餐的邀请你会</div>
-        <div class="option extra" data-target="金太煐">习以为常 不被拒绝反而会不适应</div>
-        <div class="option extra" data-target="咸元进">装作伤心锲而不舍继续邀请</div>
-        <button id="extraSubmit">确定</button>`;
-        quizWrap.style.display = 'none';
-        extraQuiz.style.display = 'block';
-        bindExtra();
+        <div class="option" onclick="selExtra(this,'金太煐')">习以为常 不被拒绝反而会不适应</div>
+        <div class="option" onclick="selExtra(this,'咸元进')">装作伤心锲而不舍继续邀请</div>
+        <button onclick="goResult()">确定</button>`;
+        ex.style.display = 'block';
         return;
     }
-};
 
-function bindExtra() {
-    const extras = document.querySelectorAll('.extra');
-    extras.forEach(e => {
-        e.onclick = () => {
-            extras.forEach(x => x.classList.remove('selected'));
-            e.classList.add('selected');
-        };
-    });
-    document.getElementById('extraSubmit').onclick = () => {
-        const sel = document.querySelector('.extra.selected');
-        if (!sel) return alert('请选择一项');
-        const targetName = sel.dataset.target;
-        const res = members.find(m => m.name === targetName);
-        showResult(res);
-    };
+    // 其余所有类型：自动匹配最接近角色并显示
+    const role = getNearestRole(type);
+    showResult(role);
+}
+
+let extraName = '';
+function selExtra(el, name) {
+    const opts = el.parentElement.querySelectorAll('.option');
+    opts.forEach(o => o.classList.remove('active'));
+    el.classList.add('active');
+    extraName = name;
+}
+
+function goResult() {
+    if (!extraName) { alert("请选择一项"); return; }
+    const role = members.find(m => m.name === extraName);
+    showResult(role);
 }
 
 function showResult(r) {
-    extraQuiz.style.display = 'none';
-    result.style.display = 'block';
-    result.innerHTML = `
-        你的角色是：
-        <div class="name" style="color:${r.color}">${r.name}</div>
-        <div class="en-name">${r.en}（${r.cn}）</div>
-        <div class="desc">${r.text}</div>
-        <img src="${r.img}" alt="${r.name}" class="result-img">
+    document.getElementById('extraQuiz').style.display = 'none';
+    document.getElementById('result').style.display = 'block';
+    document.getElementById('roleInfo').innerHTML = `
+    <div class="name" style="color:${r.color}">${r.name}</div>
+    <div class="en-name">${r.en}（${r.cn}）</div>
+    <div class="desc">${r.text}</div>
+    <img src="${r.img}" class="result-img">
     `;
 }
 </script>
